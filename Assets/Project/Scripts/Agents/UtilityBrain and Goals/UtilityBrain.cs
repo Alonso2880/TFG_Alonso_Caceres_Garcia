@@ -1,5 +1,6 @@
 using NUnit.Framework;
 using System.Collections.Generic;
+using Unity.Behavior;
 using UnityEngine;
 /*
 Terminos:
@@ -22,7 +23,7 @@ UtilityBrain (conectado a los cinco diferentes goals. Los goals consultaran Agen
 ActionRequest
      |
      |
-ActionController
+ActionController/BehaviourGraphAgent
      |
      |
 Agente en Unity
@@ -35,7 +36,8 @@ public class UtilityBrain : MonoBehaviour, ISimulationTickable
     [Header("Referencias a sistemas")]
     [SerializeField] private AgentContext context;
     [SerializeField] private ActionController actionController;
-
+    [SerializeField] private BehaviorGraphAgent behaviorGraphAgent;
+    private SimulationManager simulationManager;
 
     private List<IUtilityGoal> goals = new List<IUtilityGoal>();
 
@@ -47,8 +49,41 @@ public class UtilityBrain : MonoBehaviour, ISimulationTickable
         goals.Add(new ExploreGoal());
     }
 
+    private void OnEnable()
+    {
+        simulationManager = FindAnyObjectByType<SimulationManager>();
+
+        if (simulationManager != null)
+        {
+            simulationManager.RegisterUtilityBrain(this);
+        }
+        else
+        {
+            Debug.LogError("No se ha encontrado SimulationContext");
+        }
+    }
+
     public void SimulationTick(float dt)
     {
+        if (behaviorGraphAgent.IsActionRunning)
+        {
+            //Solo permitimos interrumpir la exploracion 
+            if(behaviorGraphAgent.ActiveGoal == GoalType.Explore)
+            {
+                IUtilityGoal needGoal = GetBestNeedGoal(out ActionRequest needRequest);
+
+                //Si hay una necesidad valida y un recurso disponible
+                if(needGoal != null)
+                {
+                    behaviorGraphAgent.CancelAction();
+
+                    behaviorGraphAgent.StartAction(needRequest);
+                }
+            }
+            return;
+        }
+
+        //Si no hay ninguna accion en marcha, decidimos normalmente.
         EvaluateGoals();
     }
 
@@ -60,10 +95,16 @@ public class UtilityBrain : MonoBehaviour, ISimulationTickable
         foreach (IUtilityGoal goal in goals)
         {
             if (!goal.IsValid(context))
+            {
+                //Debug.Log(goal.Type + " no es válido");
                 continue;
+            }
+                
             float score = goal.Score(context);
 
-            if(score > bestScore)
+            Debug.Log(goal.Type + " tiene puntuación: " + score);
+
+            if (score > bestScore)
             {
                 bestScore = score;
                 bestGoal = goal;
@@ -71,10 +112,57 @@ public class UtilityBrain : MonoBehaviour, ISimulationTickable
         }
 
         if (bestGoal == null)
+        {
+            //Debug.Log("No hay ningún objetivo válido");
             return;
+        }
+            
+
+        Debug.Log("Best goal es " + bestGoal);
 
         ActionRequest request = bestGoal.BuildRequest(context);
 
+
+        behaviorGraphAgent.StartAction(request);
+
         //actionController.ExecuteRequest(request);
     }
+
+    private IUtilityGoal GetBestNeedGoal(out ActionRequest bestRequest)
+    {
+        IUtilityGoal bestGoal = null;
+        bestRequest = null;
+
+        float bestScore = -1f;
+
+        foreach (IUtilityGoal goal in goals)
+        {
+            //Comprobamos hambre y sed
+            if(goal.Type != GoalType.Eat && goal.Type != GoalType.Drink)
+            {
+                continue;
+            }
+
+            if (!goal.IsValid(context))
+                continue;
+
+            float score = goal.Score(context);
+
+            ActionRequest request = goal.BuildRequest(context);
+
+            //Si el agente no conoce un recurso no interrumpimos la exploracion
+            if (request == null || request.ResourceID < 0)
+                continue;
+
+            if (score > bestScore)
+            {
+                bestScore = score;
+                bestGoal = goal;
+                bestRequest = request;
+            }
+        }
+        return bestGoal;
+    }
+
+    
 }

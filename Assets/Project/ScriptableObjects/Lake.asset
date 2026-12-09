@@ -16,7 +16,7 @@ MonoBehaviour:
   kind: 0
   useDuration: 10
   hungerEffect: 0
-  thirstEffect: 4
+  thirstEffect: -0.4
   healthEffect: 0
   maxCapacity: 20
   regenerationPerMinute: 5

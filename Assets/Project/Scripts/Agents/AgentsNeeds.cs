@@ -50,5 +50,26 @@ public class AgentsNeeds : MonoBehaviour, ISimulationTickable
             Debug.LogError("No se ha encontrado SimulationNeeds");
         }
     }
+    
+    //Funcion para aplicar los efectos de los recursos
+    public void ApplyResourcesEffects(ResourceDefinition definition)
+    {
+        if (definition == null)
+            return;
+
+        Hunger = Mathf.Clamp01(Hunger + definition.hungerEffect);
+        Thirst = Mathf.Clamp01(Thirst + definition.thirstEffect);
+        Health = Mathf.Clamp01(Health + definition.healthEffect);
+    }
+
+    public void RecoverEnergy(float amount)
+    {
+        Energy = Mathf.Clamp01(Energy + amount);
+
+        if(Energy > 1f)
+        {
+            Energy = 1f;
+        }
+    }
 
 }

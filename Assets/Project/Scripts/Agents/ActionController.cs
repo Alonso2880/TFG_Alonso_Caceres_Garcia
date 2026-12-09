@@ -5,15 +5,6 @@ public class ActionController : MonoBehaviour
     //Bool para las interacciones
     private bool HasInteracted = false, IsOut = true;
     private GameObject Resource;
-    void Start()
-    {
-        
-    }
-
-    void Update()
-    {
-        
-    }
 
     private void OnCollisionEnter(Collision collision)
     {

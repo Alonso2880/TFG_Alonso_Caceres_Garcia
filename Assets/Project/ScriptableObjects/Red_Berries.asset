@@ -15,8 +15,8 @@ MonoBehaviour:
   resourceTypeID: red_berries
   kind: 1
   useDuration: 5
-  hungerEffect: 4
+  hungerEffect: -0.4
   thirstEffect: 0
-  healthEffect: -3
+  healthEffect: -0.3
   maxCapacity: 10
   regenerationPerMinute: 2

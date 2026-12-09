@@ -49,10 +49,13 @@ public class ExploreGoal : IUtilityGoal
 
     public ActionRequest BuildRequest(AgentContext context)
     {
-        return new ActionRequest
+
+        ActionRequest request = new ActionRequest
         {
-            Goal = GoalType.Explore,
+            Goal = GoalType.Explore
         };
+
+        return request;
     }
 
 }

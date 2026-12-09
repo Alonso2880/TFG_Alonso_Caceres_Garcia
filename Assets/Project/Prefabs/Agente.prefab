@@ -30,6 +30,7 @@ GameObject:
   - component: {fileID: 1447740653106911267}
   - component: {fileID: 5844322098264761266}
   - component: {fileID: 7099483211931504010}
+  - component: {fileID: 7828678691568543380}
   m_Layer: 7
   m_Name: Agente
   m_TagString: Untagged
@@ -140,7 +141,7 @@ NavMeshAgent:
   m_Enabled: 1
   m_AgentTypeID: 0
   m_Radius: 0.5
-  m_Speed: 3.5
+  m_Speed: 20
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
@@ -227,6 +228,7 @@ MonoBehaviour:
   observation:
     entityID: 0
     resourceTypeID: 
+    resourceType: 
     position: {x: 0, y: 0, z: 0}
     percivedQuantity: 0
     percivedQuality: 0
@@ -271,7 +273,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4619424888913282779}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5fa992991e898664f91dcc603d13dea5, type: 3}
   m_Name: 
@@ -324,14 +326,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
-  m_Graph: {fileID: 0}
-  m_BlackboardVariableOverridesList: []
-  m_OriginalGraph: {fileID: 0}
+  m_Graph: {fileID: 1142961607125984052, guid: 97989d652c7dfd04196c6fff9c4f1054, type: 2}
+  m_BlackboardVariableOverridesList:
+  - rid: 597334464670990418
+  m_OriginalGraph: {fileID: 1142961607125984052, guid: 97989d652c7dfd04196c6fff9c4f1054, type: 2}
   m_IsInitialised: 0
   m_IsStarted: 0
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 597334464670990418
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 4619424888913282779}
 --- !u!54 &4659998136906003423
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -387,7 +398,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9cf767cf8d68fe4594417ea9085da51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AgentLife
-  needs: {fileID: 0}
+  needs: {fileID: 3583303834456600658}
   edad: 1
   lifeSpan: 85
 --- !u!114 &5844322098264761266
@@ -402,6 +413,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd204380452834145840d317eacafc34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UtilityBrain
+  context: {fileID: 7099483211931504010}
+  actionController: {fileID: 7450307398090434507}
+  behaviorGraphAgent: {fileID: 7828678691568543380}
 --- !u!114 &7099483211931504010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -419,3 +433,22 @@ MonoBehaviour:
   agentPerception: {fileID: 491562091423546084}
   agentMemory: {fileID: 2639898902949825075}
   competenceSystem: {fileID: 4645370284681712517}
+  hunger: 0
+  thirst: 0
+  energy: 0
+  health: 0
+  agentPosition: {x: 0, y: 0, z: 0}
+--- !u!114 &7828678691568543380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4619424888913282779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4cc992fbfa361d4590aa9ed206729bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BehaviorGraphAgent
+  behaviorAgent: {fileID: 8353590871715911845}
+  baseTransform: {fileID: 0}

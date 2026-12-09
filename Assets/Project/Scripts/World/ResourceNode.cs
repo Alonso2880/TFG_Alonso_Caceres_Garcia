@@ -16,14 +16,19 @@ public class ResourceNode : MonoBehaviour
     {
         type = Definition.kind.ToString();
     }
-    public void Consume()
+    public bool Consume()
     {
+        if (IsDepleted || amountLeft <= 0)
+            return false;
+
         amountLeft -= 1;
 
         if(amountLeft <= 0)
         {
-            ResourceConsumed?.Invoke(this);
+            amountLeft = 0;
             IsDepleted = true;
+            ResourceConsumed?.Invoke(this);
         }
+        return true;
     }
 }

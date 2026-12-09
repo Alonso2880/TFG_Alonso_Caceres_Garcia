@@ -44,7 +44,10 @@ public class EatGoal : IUtilityGoal
             float confidence;
 
             //Asigna el valor de posicion y confianza al ID
-            if (context.TryGetResourceLocation(ID, out position, out confidence)) { } 
+            if (!context.TryGetResourceLocation(ID, out position, out confidence)) 
+            {
+                continue;
+            } 
 
             //Calculamos cual es la mejor score
             float scoreCloseness = CalcularDistancia(position, context.agentPosition) * weightCloseness;
