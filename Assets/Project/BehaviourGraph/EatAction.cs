@@ -76,7 +76,7 @@ public partial class EatAction : Action
         }
 
         //Aplicar los efectos de la comida
-        needs.ApplyResourcesEffects(selectedResource.Definition);
+        needs.ApplyResourcesEffects(selectedResource.Definition, selectedResource.gameObject);
         Debug.Log("El agente ha comido correctamente");
 
         return Status.Success;

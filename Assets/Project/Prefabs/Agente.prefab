@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 451815974245226661}
   - component: {fileID: 292172523144669660}
   - component: {fileID: 3468073844539493016}
-  - component: {fileID: 173777771074755694}
   - component: {fileID: 8271697054393000238}
   - component: {fileID: 3583303834456600658}
   - component: {fileID: 1477439195539757697}
@@ -46,8 +45,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4619424888913282779}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.96, y: 0.29, z: 0}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 1
   m_Children: []
@@ -153,22 +152,6 @@ NavMeshAgent:
   m_BaseOffset: 0.5
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &173777771074755694
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4619424888913282779}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2121c4d2c311fb045afea9c6b5140247, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  camara: {fileID: 0}
-  sueloLayer:
-    serializedVersion: 2
-    m_Bits: 0
 --- !u!114 &8271697054393000238
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197,6 +180,7 @@ MonoBehaviour:
   Thirst: 0
   Health: 1
   Energy: 1
+  agentPerception: {fileID: 491562091423546084}
 --- !u!114 &1477439195539757697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -451,4 +435,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BehaviorGraphAgent
   behaviorAgent: {fileID: 8353590871715911845}
-  baseTransform: {fileID: 0}
+  baseCam: {x: 7.546631, y: 0, z: 39.05905}

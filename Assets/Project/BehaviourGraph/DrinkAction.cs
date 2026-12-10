@@ -76,7 +76,7 @@ public partial class DrinkAction : Action
         }
 
         //Aplicar los efectos de la comida
-        needs.ApplyResourcesEffects(selectedResource.Definition);
+        needs.ApplyResourcesEffects(selectedResource.Definition, selectedResource.gameObject);
 
         Debug.Log("El agente ha bebido correctamente");
 

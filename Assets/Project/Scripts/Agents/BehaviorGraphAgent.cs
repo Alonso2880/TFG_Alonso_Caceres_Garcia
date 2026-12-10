@@ -8,8 +8,7 @@ public class BehaviorGraphAgent : MonoBehaviour
     [SerializeField]
     private Unity.Behavior.BehaviorGraphAgent behaviorAgent; //Referencia al behaviour graph
 
-    public GameObject baseGam;
-    public Transform baseTransform;
+    public Vector3 baseCam;
 
     private bool graphStarted = false;
     private bool isActionRunning = false;
@@ -18,17 +17,6 @@ public class BehaviorGraphAgent : MonoBehaviour
 
     private GoalType activeGoal;
     public GoalType ActiveGoal => activeGoal;
-
-    private void Awake()
-    {
-        baseGam = GameObject.Find("CampInicial");
-
-        if (baseGam == null)
-            Debug.LogError("Campamento no encontrado");
-
-        baseTransform = baseGam.gameObject.transform;
-        Debug.Log("Coordenadas base: " + baseTransform.position);
-    }
     public bool StartAction(ActionRequest request)
     {
         if (isActionRunning)
@@ -56,15 +44,11 @@ public class BehaviorGraphAgent : MonoBehaviour
         Vector3 targetPosition = request.TargetPosition;
 
         if(request.Goal == GoalType.Rest)
-        {
-            if(baseTransform == null)
-            {
-                Debug.LogError("No se ha asignado la base");
-                return false;
-            }
-
-            targetPosition = baseTransform.position;
+        { 
+            targetPosition = baseCam;
         }
+
+        Debug.Log("Posición final que se enviará: " + targetPosition);
 
         //Asignamos las variables del blackboard
         bool goalSet = behaviorAgent.SetVariableValue<int>("CurrentGoal", goalValue);
@@ -77,6 +61,19 @@ public class BehaviorGraphAgent : MonoBehaviour
         {
             positionSet = behaviorAgent.SetVariableValue<Vector3>("TargetPosition", targetPosition);
         }
+
+        bool positionRead = behaviorAgent.GetVariable<Vector3>(
+    "TargetPosition", out var positionVariable);
+
+        if (positionRead)
+        {
+            Debug.Log("TargetPosition en Blackboard: " + positionVariable.Value);
+        }
+        else
+        {
+            Debug.LogError("No se pudo leer TargetPosition");
+        }
+
 
         bool statusSet = behaviorAgent.SetVariableValue<int>("ActionStatus", 1);
 

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 /*
@@ -21,8 +22,15 @@ public class AgentsNeeds : MonoBehaviour, ISimulationTickable
     private float criticalHunger = 0.95f;
     private float criticalThirst = 0.95f;
 
+    private float criticalEnergy = 0f;
+
     //Referencias
     private SimulationManager simulationManager;
+
+    [SerializeField]
+    private AgentPerception agentPerception;
+
+    private bool Dangerous = false;
 
     public void SimulationTick(float dt)
     {
@@ -31,7 +39,7 @@ public class AgentsNeeds : MonoBehaviour, ISimulationTickable
         Thirst = Mathf.Clamp01(Thirst + thristRate * dt); //Aumenta 0.0075 por tick
         Energy = Mathf.Clamp01(Energy - energyRate * dt); //Disminuye 0.005 por tick
 
-        if (Hunger >= criticalHunger || Thirst >= criticalThirst)
+        if (Hunger >= criticalHunger || Thirst >= criticalThirst || Energy <= criticalEnergy)
         {
             Health = Mathf.Clamp01(Health - 0.04f * dt); //Disminuye 0.02 si hambre o sed alcanzan valores criticos
         }
@@ -52,7 +60,7 @@ public class AgentsNeeds : MonoBehaviour, ISimulationTickable
     }
     
     //Funcion para aplicar los efectos de los recursos
-    public void ApplyResourcesEffects(ResourceDefinition definition)
+    public void ApplyResourcesEffects(ResourceDefinition definition, GameObject resource)
     {
         if (definition == null)
             return;
@@ -60,6 +68,18 @@ public class AgentsNeeds : MonoBehaviour, ISimulationTickable
         Hunger = Mathf.Clamp01(Hunger + definition.hungerEffect);
         Thirst = Mathf.Clamp01(Thirst + definition.thirstEffect);
         Health = Mathf.Clamp01(Health + definition.healthEffect);
+
+        //Cambiamos Dangerous
+        if(definition.healthEffect < 0)
+        {
+            Dangerous = true;
+        }
+
+        //Nueva observacion
+        //agentPerception.CreateObservationQuantityResource(resource, Dangerous);
+        agentPerception.observationsList.Add(agentPerception.CreateObservationQuantityResource(resource, Dangerous));
+
+        Dangerous = false; //Reseteamos el bool
     }
 
     public void RecoverEnergy(float amount)
