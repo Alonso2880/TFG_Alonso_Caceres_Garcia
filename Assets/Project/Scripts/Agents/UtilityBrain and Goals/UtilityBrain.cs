@@ -35,9 +35,10 @@ public class UtilityBrain : MonoBehaviour, ISimulationTickable
 {
     [Header("Referencias a sistemas")]
     [SerializeField] private AgentContext context;
-    [SerializeField] private ActionController actionController;
     [SerializeField] private BehaviorGraphAgent behaviorGraphAgent;
     private SimulationManager simulationManager;
+
+    [SerializeField] private InteractionsManager interactionsManager;
 
     private List<IUtilityGoal> goals = new List<IUtilityGoal>();
 
@@ -47,11 +48,13 @@ public class UtilityBrain : MonoBehaviour, ISimulationTickable
         goals.Add(new DrinkGoal());
         goals.Add(new RestGoal());
         goals.Add(new ExploreGoal());
+        goals.Add(new SocializeGoal());
     }
 
     private void OnEnable()
     {
         simulationManager = FindAnyObjectByType<SimulationManager>();
+        interactionsManager = FindAnyObjectByType<InteractionsManager>();
 
         if (simulationManager != null)
         {
@@ -87,6 +90,7 @@ public class UtilityBrain : MonoBehaviour, ISimulationTickable
         EvaluateGoals();
     }
 
+    //Codigo que evalua las diferentes acciones y devuelve la que tenga mayor puntuacion
     private void EvaluateGoals()
     {
         float bestScore = -1;
@@ -116,18 +120,23 @@ public class UtilityBrain : MonoBehaviour, ISimulationTickable
             //Debug.Log("No hay ningún objetivo válido");
             return;
         }
-            
 
         Debug.Log("Best goal es " + bestGoal);
 
         ActionRequest request = bestGoal.BuildRequest(context);
 
+        if(bestGoal.Type == GoalType.Socialize)
+        {
+            interactionsManager.TryReservePair(this.gameObject, request.SocialPartner);
+        }
 
         behaviorGraphAgent.StartAction(request);
 
         //actionController.ExecuteRequest(request);
     }
 
+    //Codigo que se llama solo en caso de que se tenga que interrumpir una accion por necesidad mayor.
+    //Lo que hace es comprobar si alguna accion es valida, si es necesaria para ejecutarse y si se conoce donde esta el recurso que puede cumplir este objetivo
     private IUtilityGoal GetBestNeedGoal(out ActionRequest bestRequest)
     {
         IUtilityGoal bestGoal = null;
@@ -143,7 +152,7 @@ public class UtilityBrain : MonoBehaviour, ISimulationTickable
                 continue;
             }
 
-            if (!goal.IsValid(context))
+            if (!goal.IsCritic(context))
                 continue;
 
             float score = goal.Score(context);

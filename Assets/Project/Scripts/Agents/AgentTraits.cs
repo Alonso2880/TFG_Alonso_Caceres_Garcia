@@ -8,4 +8,5 @@ public class AgentTraits : MonoBehaviour
     public float Caution = 0f; //La cautela hara que el agente tenga mas cuidado a la hora de tomar riesgos
     public float Lazyness = 0f; //La pereza hara que el agente no quiera realizar acciones
 
+
 }

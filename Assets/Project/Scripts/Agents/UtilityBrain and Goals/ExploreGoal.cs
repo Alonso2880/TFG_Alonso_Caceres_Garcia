@@ -23,7 +23,7 @@ public class ExploreGoal : IUtilityGoal
         weightCuriosity = 0;
 
         //Puntuacion para explorar
-        scoreExplore = GetweightCuriosity(context.agentTraits.Curiosity) * weightExplore;
+        scoreExplore = GetweightCuriosity(context.agentTraits.Curiosity, context.agentTraits.Lazyness) + weightExplore;
 
 
         return scoreExplore;
@@ -35,14 +35,17 @@ public class ExploreGoal : IUtilityGoal
         return true;
     }
 
-    private float GetweightCuriosity(float curiosity)
+    public bool IsCritic(AgentContext context)
     {
-        if (curiosity >= 0 && curiosity <= 0.3f)
-            weightCuriosity = 0.15f;
-        if (curiosity > 0.3 && curiosity <= 0.6f)
-            weightCuriosity = 0.35f;
-        if (curiosity > 0.6 && curiosity <= 1f)
-            weightCuriosity = 0.5f;
+        return true;
+    }
+
+    private float GetweightCuriosity(float curiosity, float lazyness)
+    {
+        float curiosityWeight = 0.15f + (curiosity * 0.35f);
+        float lazynessWeight = 1f - (lazyness * 0.6f);
+
+        weightCuriosity = curiosityWeight * lazynessWeight;
 
         return weightCuriosity;
     }

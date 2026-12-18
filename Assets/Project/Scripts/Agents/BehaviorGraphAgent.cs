@@ -17,6 +17,9 @@ public class BehaviorGraphAgent : MonoBehaviour
 
     private GoalType activeGoal;
     public GoalType ActiveGoal => activeGoal;
+
+    private ResourceNode reservedResource;
+
     public bool StartAction(ActionRequest request)
     {
         if (isActionRunning)
@@ -36,6 +39,7 @@ public class BehaviorGraphAgent : MonoBehaviour
             case GoalType.Drink: goalValue = 1; break;
             case GoalType.Rest: goalValue = 2; break;
             case GoalType.Explore: goalValue = 3; break;
+            case GoalType.Socialize: goalValue = 4; break;
             default:
                 Debug.LogWarning("Objetivo no soportado");
                 return false;
@@ -43,7 +47,37 @@ public class BehaviorGraphAgent : MonoBehaviour
 
         Vector3 targetPosition = request.TargetPosition;
 
-        if(request.Goal == GoalType.Rest)
+        //Reservamos el recurso
+        if(request.Goal == GoalType.Eat || request.Goal == GoalType.Drink)
+        {
+            ResourceNode[] resources = UnityEngine.Object.FindObjectsOfType<ResourceNode>();
+
+            ResourceNode selectedResource = null;
+
+            foreach (ResourceNode resource in resources)
+            {
+                if(resource.ID == request.ResourceID)
+                {
+                    selectedResource = resource;
+                    break;
+
+                }
+            }
+
+            if (!selectedResource.TryReserve(gameObject))
+            {
+                Debug.Log("El recurso ya esta reservado");
+                return false;
+            }
+
+            reservedResource = selectedResource;
+            
+        }
+
+        
+
+        //Asignamos a donde tiene que ir el agente a descansar
+        if (request.Goal == GoalType.Rest)
         { 
             targetPosition = baseCam;
         }
@@ -62,24 +96,18 @@ public class BehaviorGraphAgent : MonoBehaviour
             positionSet = behaviorAgent.SetVariableValue<Vector3>("TargetPosition", targetPosition);
         }
 
-        bool positionRead = behaviorAgent.GetVariable<Vector3>(
-    "TargetPosition", out var positionVariable);
-
-        if (positionRead)
-        {
-            Debug.Log("TargetPosition en Blackboard: " + positionVariable.Value);
-        }
-        else
-        {
-            Debug.LogError("No se pudo leer TargetPosition");
-        }
-
-
         bool statusSet = behaviorAgent.SetVariableValue<int>("ActionStatus", 1);
 
         if(!goalSet || !resourceSet || !positionSet || !statusSet)
         {
             Debug.LogError("No se han podido configurar todas las variables del Blackboard. Comprueba sus nombres y tipos ");
+            
+            if(reservedResource != null)
+            {
+                reservedResource.ReleaseReservation(gameObject);
+                reservedResource = null;
+            }
+            
             return false;
 
         }
@@ -116,6 +144,13 @@ public class BehaviorGraphAgent : MonoBehaviour
         //Establecemos CurrentGoal a -1 para reiniciar la variable
         bool goalSet = behaviorAgent.SetVariableValue<int>("CurrentGoal", -1);
 
+        //Liberamos la reserva
+        if (reservedResource != null)
+        {
+            reservedResource.ReleaseReservation(gameObject);
+            reservedResource = null;
+        }
+
         isActionRunning = false;
 
         Debug.Log(success ? "Accion terminada correctamente" : "La accion ha fallado");
@@ -131,6 +166,13 @@ public class BehaviorGraphAgent : MonoBehaviour
 
         // Indicamos que la acción ha sido interrumpida
         behaviorAgent.SetVariableValue<int>("ActionStatus", 3);
+
+        //Liberamos la reserva
+        if (reservedResource != null)
+        {
+            reservedResource.ReleaseReservation(gameObject);
+            reservedResource = null;
+        }
 
         isActionRunning = false;
 

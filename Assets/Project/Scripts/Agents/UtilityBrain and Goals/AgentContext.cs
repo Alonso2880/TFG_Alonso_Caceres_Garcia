@@ -14,6 +14,7 @@ public class AgentContext : MonoBehaviour, ISimulationTickable
     [SerializeField] private AgentPerception agentPerception;
     [SerializeField] private AgentMemory agentMemory;
     [SerializeField] private CompetenceSystem competenceSystem;
+    [SerializeField] private KnowledgeCommunicator knowledge;
     private SimulationManager simulationManager;
 
     [Header("Informacion que almacena")]
@@ -23,6 +24,9 @@ public class AgentContext : MonoBehaviour, ISimulationTickable
     [HideInInspector] public float health;
 
     [HideInInspector] public Vector3 agentPosition;
+
+    [HideInInspector] public float TimeWithoutSocial = 0;
+    [HideInInspector] public GameObject Agent;
 
 
     //Subscribimos AgentContext a los ticks
@@ -49,6 +53,8 @@ public class AgentContext : MonoBehaviour, ISimulationTickable
         {
             Debug.LogError("No se ha encontrado SimulationContext");
         }
+
+        Agent = this.gameObject;
     }
 
     //Conectamos varios metodos con los de AgentMemory
@@ -59,6 +65,15 @@ public class AgentContext : MonoBehaviour, ISimulationTickable
         foreach(ResourceKnowledge resource in agentMemory.GetKnownResources())
         {
             yield return resource;
+        }
+    }
+
+    //Devuelve todos los agentes almacenados en KnowledgeCommunicator
+    public IEnumerable<GameObject> GetAgents()
+    {
+        foreach(GameObject agents in knowledge.agentsObserved)
+        {
+            yield return agents;
         }
     }
 

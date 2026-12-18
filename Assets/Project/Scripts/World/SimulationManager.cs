@@ -41,6 +41,10 @@ public class SimulationManager : MonoBehaviour
     [SerializeField]
     private List<UtilityBrain> UtilityBrainSystem = new();
 
+    [SerializeField]
+    private List<KnowledgeCommunicator> KnowledgeCommunicatorSystem = new();
+
+
 
 
 
@@ -114,6 +118,15 @@ public class SimulationManager : MonoBehaviour
         }
     }
 
+    //Registra agente con KnowledgeCommunicator de manera automatica
+    public void RegisterKnowledgeCommunicator(KnowledgeCommunicator knowledge)
+    {
+        if (knowledge != null && !KnowledgeCommunicatorSystem.Contains(knowledge))
+        {
+            KnowledgeCommunicatorSystem.Add(knowledge);
+        }
+    }
+
     //Desregistra el agente
     public void UnregisterAgentNeed(AgentsNeeds needs)
     {
@@ -136,6 +149,7 @@ public class SimulationManager : MonoBehaviour
         TickAgentPerceptions(agentPerceptionsSystem, deltaTime);
         TickAgentContext(agentContextSystem, deltaTime);
         TickUtilityBrain(UtilityBrainSystem, deltaTime);
+        TickKnowledgeCommunicator(KnowledgeCommunicatorSystem, deltaTime);
 
     }
 
@@ -231,6 +245,24 @@ public class SimulationManager : MonoBehaviour
     private void TickUtilityBrain(List<UtilityBrain> utility, float deltaTime)
     {
         foreach (UtilityBrain system in utility)
+        {
+            if (system == null)
+                continue;
+
+            if (system is ISimulationTickable tickable)
+            {
+                tickable.SimulationTick(deltaTime);
+            }
+            else
+            {
+                Debug.LogWarning($"Sistema {system.name} no implementa ISimulationTickable.");
+            }
+        }
+    }
+
+    private void TickKnowledgeCommunicator(List<KnowledgeCommunicator> knowledge, float deltaTime)
+    {
+        foreach (KnowledgeCommunicator system in knowledge)
         {
             if (system == null)
                 continue;

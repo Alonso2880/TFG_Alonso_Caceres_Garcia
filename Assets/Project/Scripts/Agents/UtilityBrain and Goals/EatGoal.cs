@@ -74,6 +74,11 @@ public class EatGoal : IUtilityGoal
         return context.hunger >= 0.5;
     }
 
+    public bool IsCritic(AgentContext context)
+    {
+        return context.hunger >= 0.85;
+    }
+
     //Funcion para calcular la distancia
     private float CalcularDistancia(Vector3 positionResource, Vector3 positionAgent)
     {

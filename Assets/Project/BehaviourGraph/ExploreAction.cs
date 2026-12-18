@@ -12,9 +12,12 @@ public partial class ExploreAction : Action
     [SerializeReference] public BlackboardVariable<GameObject> Agent;
     [SerializeReference] public BlackboardVariable<Vector3> TargetPosition;
     [SerializeReference] public BlackboardVariable<float> Radio;
-
     protected override Status OnStart()
     {
+        //Obtenemos la referencia a AgentTraits y a curiosity
+        AgentTraits agentTraits = Agent.Value.GetComponent<AgentTraits>();
+        float curiosity = agentTraits.Curiosity;
+
         Debug.Log("========== EXPLORE ACTION INICIADA ==========");
         //Comprobamos que el agente no es null
         if (Agent == null || Agent.Value == null)
@@ -30,8 +33,11 @@ public partial class ExploreAction : Action
             return Status.Failure;
         }
 
-        //Le damos un valor al radio
-        float radio = Radio != null ? Radio.Value : 10f;
+        float radMin = curiosity >= 0.76f ? 60f : 20f;
+        float extraMax = curiosity >= 0.76f ? 20f : 0f;
+
+        //Le damos un valor al radio aleatorio entre 20 y 100
+        float radio = Radio != null ? UnityEngine.Random.Range(radMin, (Radio + extraMax)) : 10f;
 
         //Intentamos encontrar un destino valido
         for (int i = 0; i < 15; i++)

@@ -19,7 +19,6 @@ GameObject:
   - component: {fileID: 491562091423546084}
   - component: {fileID: 2639898902949825075}
   - component: {fileID: 3419217557261577012}
-  - component: {fileID: 7450307398090434507}
   - component: {fileID: 6315287754314981976}
   - component: {fileID: 4645370284681712517}
   - component: {fileID: 4107191884462689103}
@@ -30,9 +29,10 @@ GameObject:
   - component: {fileID: 5844322098264761266}
   - component: {fileID: 7099483211931504010}
   - component: {fileID: 7828678691568543380}
+  - component: {fileID: 411654099339896029}
   m_Layer: 7
   m_Name: Agente
-  m_TagString: Untagged
+  m_TagString: Agent
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -49,7 +49,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 4, y: 4, z: 4}
   m_ConstrainProportionsScale: 1
-  m_Children: []
+  m_Children:
+  - {fileID: 2084014910533771170}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &1509017161857890246
@@ -250,18 +251,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9dee52ddd8de9034fbfcd9d2af76a9c7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AgentTrust
---- !u!114 &7450307398090434507
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4619424888913282779}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fa992991e898664f91dcc603d13dea5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ActionController
 --- !u!114 &6315287754314981976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -274,6 +263,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 62112476703f6e0439e14ae38b372351, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::KnowledgeCommunicator
+  civilizationManager: {fileID: 0}
+  agentsObserved: []
 --- !u!114 &4645370284681712517
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -398,8 +389,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UtilityBrain
   context: {fileID: 7099483211931504010}
-  actionController: {fileID: 7450307398090434507}
   behaviorGraphAgent: {fileID: 7828678691568543380}
+  interactionsManager: {fileID: 0}
 --- !u!114 &7099483211931504010
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -417,11 +408,14 @@ MonoBehaviour:
   agentPerception: {fileID: 491562091423546084}
   agentMemory: {fileID: 2639898902949825075}
   competenceSystem: {fileID: 4645370284681712517}
+  knowledge: {fileID: 6315287754314981976}
   hunger: 0
   thirst: 0
   energy: 0
   health: 0
   agentPosition: {x: 0, y: 0, z: 0}
+  TimeWithoutSocial: 0
+  Agent: {fileID: 0}
 --- !u!114 &7828678691568543380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -436,3 +430,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BehaviorGraphAgent
   behaviorAgent: {fileID: 8353590871715911845}
   baseCam: {x: 7.546631, y: 0, z: 39.05905}
+--- !u!114 &411654099339896029
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4619424888913282779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0f81da45f664d24fb05b2a03c1e2f05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RestPlaceManager
+--- !u!1 &7340031144558204588
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2084014910533771170}
+  m_Layer: 7
+  m_Name: Conexion
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2084014910533771170
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7340031144558204588}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.625}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8929836951142546501}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

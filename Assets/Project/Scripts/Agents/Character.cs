@@ -5,8 +5,7 @@ using UnityEngine;
 public class Character: MonoBehaviour
 {
     public int ID { get; set; }
-    public int CivilizationID { get; set; } //Puede que se necesite un AgentSpawner o el CivilizationManager para asignar esto
-
+    public int CivilizationID { get; set; } 
     //Referencias
     public AgentsNeeds needs;
     public AgentTraits traits;

@@ -44,15 +44,15 @@ public class PopulationManager : MonoBehaviour
 
         /*
          La siguiente parte es para asignar los traits, actualmente para probar el juego los traits se generaran de forma aleatoria. Mas adelante sera una mezcla entre
-        herencia e influencia del juegador
+        herencia e influencia del jugador
          */
 
         AgentTraits agentTrait = NewAgent.GetComponent<AgentTraits>();
 
-        agentTrait.Curiosity = Random.Range(0, 101) / 100f;
-        agentTrait.Sociability = Random.Range(0, 101) / 100f;
-        agentTrait.Caution = Random.Range(0, 101) / 100f;
-        agentTrait.Lazyness = Random.Range(0, 101) / 100f;
+        agentTrait.Curiosity = GenerateGaussianTrait();
+        agentTrait.Sociability = GenerateGaussianTrait();
+        agentTrait.Caution = GenerateGaussianTrait();
+        agentTrait.Lazyness = GenerateGaussianTrait();
     }
 
 
@@ -66,5 +66,31 @@ public class PopulationManager : MonoBehaviour
         }
 
         Destroy(Agente); //Destruimos el agente
+    }
+
+    //Mediante la funcion gaussiana y la expresion Box-Muller calcularemos los valores de los traits mediante una distribucion estandar
+    private float GenerateGaussianTrait()
+    {
+        //Definimos los parametros de la campana
+        float media = 0.5f;
+        float desviacion = 0.15f;
+
+        float valor;
+
+        //Generamos valores hasta obtener uno entre 0 y 1
+        do
+        {
+            //Dos numeros aleatorios
+            float u1 = Mathf.Max(1f - UnityEngine.Random.value, 0.000001f);
+            float u2 = 1f - UnityEngine.Random.value;
+
+            //Expresion de Box-Muller
+            float z = Mathf.Sqrt(-2f * Mathf.Log(u1)) * Mathf.Cos(2f * Mathf.PI * u2);
+
+            valor = media + desviacion * z;
+
+        } while (valor < 0f || valor > 1f);
+
+        return valor;
     }
 }

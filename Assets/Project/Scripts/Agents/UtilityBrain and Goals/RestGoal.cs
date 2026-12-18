@@ -37,7 +37,12 @@ public class RestGoal : IUtilityGoal
     //Funcion que comprueba si tiene sentido que el agente se plante descansar ahora mismo
     public bool IsValid(AgentContext context)
     {
-        return context.energy <= 0.4 || (context.energy <= 0.6 && context.agentTraits.Lazyness > 0.6);
+        return context.energy <= 0.4f || (context.energy <= 0.6 && context.agentTraits.Lazyness > 0.75);
+    }
+
+    public bool IsCritic (AgentContext context)
+    {
+        return context.energy <= 0.2f || (context.energy <= 0.4 && context.agentTraits.Lazyness > 0.75);
     }
 
     //Funcion para obtener el peso de la vagueza
@@ -46,7 +51,7 @@ public class RestGoal : IUtilityGoal
         if (lazyness >= 0 && lazyness <= 0.3f)
             weightLazyness = 0;
         if (lazyness > 0.3 && lazyness <= 0.6f)
-            weightLazyness = 0.3f;
+            weightLazyness = 0.2f;
         if (lazyness > 0.6 && lazyness <= 1f)
             weightLazyness = 0.5f;
 

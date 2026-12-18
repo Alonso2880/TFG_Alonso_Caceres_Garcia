@@ -66,6 +66,13 @@ public partial class DrinkAction : Action
             return Status.Failure;
         }
 
+        // Comprobar que este agente tiene la reserva.
+        if (!selectedResource.IsReservedBy(Agente.Value))
+        {
+            Debug.LogWarning("Eat, el agente no tiene reservado este recurso");
+            return Status.Failure;
+        }
+
         //Cosume una unidad
         bool consumed = selectedResource.Consume();
 
@@ -79,6 +86,7 @@ public partial class DrinkAction : Action
         needs.ApplyResourcesEffects(selectedResource.Definition, selectedResource.gameObject);
 
         Debug.Log("El agente ha bebido correctamente");
+
 
         return Status.Success;
     }

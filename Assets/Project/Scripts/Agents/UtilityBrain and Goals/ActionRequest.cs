@@ -9,4 +9,5 @@ public class ActionRequest
     public GoalType Goal;
     public int ResourceID;
     public Vector3 TargetPosition;
+    public GameObject SocialPartner;
 }

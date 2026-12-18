@@ -1,5 +1,6 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
+using static UnityEngine.InputManagerEntry;
 
 /*
  Este script controla la memoria del agente, guardando beliefs y resourceKnowledge
@@ -159,6 +160,51 @@ public sealed class AgentMemory : MonoBehaviour
         RefreshDebugView();
     }
 
+    //Funcion que permite actualizar las creencias que sean BeliefKind Location
+    public void UpdateBeliefLocation(int subjectId, float estimatedValue, float confidence, double simulationTime, EvidenceSource source, int sourceAgentId)
+    {
+        Belief belief = GetorCreateBelief(subjectId, BeliefKind.Location); //Recupera la creencia
+
+        Debug.Log("Creencia creada o actualizada, ID: " + subjectId+". Su simulation time antiguo era "+belief.lastUpdateTime+". El nuevo sera "+simulationTime);
+
+        //Si es agente tiene la creencia más reciente no se actualiza
+        if (simulationTime < belief.lastUpdateTime)
+            return;
+
+        //Actualizamos la informacion
+        belief.lastUpdateTime = simulationTime;
+        belief.source = EvidenceSource.Report;
+        belief.sourceAgentId = sourceAgentId;
+        belief.confidence = 0.5f;
+        belief.evidenceCount++;
+
+        Debug.Log("Nuevo simulation time " + belief.lastUpdateTime);
+
+        RefreshDebugView();
+    }
+
+    //Funcion para actualizar lo ResourceKnowledge
+    public void UpdateResourceKnowledge(int resourceID, float estimatedQuantity, double simulationTime, string type)
+    {
+        //Comprobamos que si ya hay registro de este recurso
+        if(!resourceKnowledge.TryGetValue(resourceID, out ResourceKnowledge resource))
+        {
+            resource = new ResourceKnowledge();
+            resource.resourceID = resourceID;
+            resourceKnowledge.Add(resourceID, resource);
+        }
+
+        //Comprobamos si es la informacion mas reciente
+        if (simulationTime <= resource.lastObersvationTime)
+            return;
+
+        //Actualizamos la informacion
+        resource.estimaedQuantity = estimatedQuantity;
+        resource.lastObersvationTime = simulationTime;
+        resource.type = type;
+
+        RefreshDebugView();
+    }
 
     //Funcion que permite consultar si el agente conoce un recurso en concreto
     public bool TryGetResourceKnowledge(int entityId, out ResourceKnowledge knowledge)

@@ -73,6 +73,11 @@ public class DrinkGoal : IUtilityGoal
         return context.thirst >= 0.5;
     }
 
+    public bool IsCritic(AgentContext context)
+    {
+        return context.thirst >= 0.8;
+    }
+
     //Funcion para calcular la distancia
     private float CalcularDistancia(Vector3 positionResource, Vector3 positionAgent)
     {
